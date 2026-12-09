@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizForge: Quiz</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav><div class="inner">
+    <a class="brand" href="/">🧠 QuizForge</a>
+    <a href="/">New quiz</a>
+    <a href="/coach.html">Study Coach</a>
+    <a href="/usage.html">Usage</a>
+  </div></nav>
+
+  <main>
+    <h1 id="title">Loading…</h1>
+    <p id="meta" class="muted"></p>
+    <div id="error" class="error hidden"></div>
+
+    <div id="result" class="card hidden">
+      <div class="score" id="score"></div>
+      <p class="muted">Wrong answers are marked in red. Click "Explain more" on any question for a step-by-step explanation.</p>
+    </div>
+
+    <form id="quiz-form">
+      <div id="questions"></div>
+      <button id="submit" class="primary" type="submit">Submit answers</button>
+    </form>
+  </main>
+
+  <script src="/quiz.js"></script>
+</body>
+</html>

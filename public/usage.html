@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizForge: Usage</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav><div class="inner">
+    <a class="brand" href="/">🧠 QuizForge</a>
+    <a href="/">New quiz</a>
+    <a href="/coach.html">Study Coach</a>
+    <a class="active" href="/usage.html">Usage</a>
+  </div></nav>
+
+  <main>
+    <h1>AI usage today</h1>
+    <p id="meta" class="muted">Loading…</p>
+
+    <div class="card">
+      <div><strong id="spent"></strong> <span class="muted" id="budget"></span></div>
+      <div class="bar"><div id="bar-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Feature</th><th class="num">Calls</th><th class="num">Input tokens</th><th class="num">Output tokens</th><th class="num">Cost (USD)</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/usage.js"></script>
+</body>
+</html>

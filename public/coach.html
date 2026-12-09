@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizForge: Study Coach</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav><div class="inner">
+    <a class="brand" href="/">🧠 QuizForge</a>
+    <a href="/">New quiz</a>
+    <a class="active" href="/coach.html">Study Coach</a>
+    <a href="/usage.html">Usage</a>
+  </div></nav>
+
+  <main>
+    <h1>Study Coach</h1>
+    <p class="muted">Ask about your progress. The coach looks up your real quiz results before answering.</p>
+
+    <div class="card">
+      <div id="chat" class="chat">
+        <div class="msg assistant">Hi! Try "What am I weak at?" or "How did my last quizzes go?"</div>
+      </div>
+      <form id="chat-form" class="chat-form">
+        <input id="message" type="text" maxlength="1000" placeholder="Ask your coach…" autocomplete="off" />
+        <button id="send" class="primary" type="submit">Send</button>
+      </form>
+      <div id="error" class="error hidden"></div>
+    </div>
+  </main>
+
+  <script src="/coach.js"></script>
+</body>
+</html>

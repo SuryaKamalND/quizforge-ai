@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizForge: Make a quiz</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav><div class="inner">
+    <a class="brand" href="/">🧠 QuizForge</a>
+    <a class="active" href="/">New quiz</a>
+    <a href="/coach.html">Study Coach</a>
+    <a href="/usage.html">Usage</a>
+  </div></nav>
+
+  <main>
+    <h1>Turn your notes into a quiz</h1>
+    <p class="muted">Paste your class notes. QuizForge writes multiple-choice questions only from what you paste.</p>
+
+    <form id="quiz-form" class="card">
+      <textarea id="notes" rows="12" placeholder="Paste at least 200 characters of notes here…"></textarea>
+      <div class="row">
+        <span id="char-count" class="muted small">0 characters</span>
+        <span class="spacer"></span>
+        <label>Difficulty
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <label>Questions
+          <select id="count">
+            <option>5</option><option selected>10</option><option>15</option>
+          </select>
+        </label>
+        <button id="submit" class="primary" type="submit">Generate quiz</button>
+      </div>
+      <div id="error" class="error hidden"></div>
+    </form>
+
+    <div class="card">
+      <h3 style="margin-top:0">Your quizzes</h3>
+      <div id="quiz-list" class="quiz-list"><span class="muted">Loading…</span></div>
+    </div>
+  </main>
+
+  <script src="/index.js"></script>
+</body>
+</html>
