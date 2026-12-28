@@ -15,22 +15,26 @@
   background: var(--bg);
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; overflow-wrap: break-word; }
+
+/* CONCEPT: Responsive layout (mobile-first)
+   The rules below are the phone layout. The two media queries at the end of this
+   file add to it: 600px and up (tablet), 960px and up (desktop). */
 
 nav { background: var(--card); border-bottom: 1px solid var(--border); }
-nav .inner { max-width: 820px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 20px; align-items: center; }
-nav .brand { font-weight: 700; font-size: 18px; margin-right: auto; color: var(--text); text-decoration: none; }
-nav a { color: var(--muted); text-decoration: none; }
+nav .inner { max-width: 820px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; column-gap: 20px; align-items: center; }
+nav .brand { font-weight: 700; font-size: 18px; flex-basis: 100%; color: var(--text); text-decoration: none; }
+nav a { color: var(--muted); text-decoration: none; padding: 10px 0; }
 nav a.active, nav a:hover { color: var(--primary); }
 
-main { max-width: 820px; margin: 0 auto; padding: 28px 16px 64px; }
-h1 { margin: 0 0 6px; }
+main { max-width: 820px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem); line-height: 1.2; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
 
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
 
-textarea, input, select, button { font: inherit; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; background: #fff; color: var(--text); }
+textarea, input, select, button { font: inherit; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; min-height: 44px; background: #fff; color: var(--text); }
 textarea { width: 100%; resize: vertical; }
 textarea:focus, input:focus, select:focus { outline: 2px solid #99f6e4; border-color: var(--primary); }
 button { cursor: pointer; }
@@ -39,21 +43,24 @@ button:disabled { opacity: 0.6; cursor: default; }
 button.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
 button.primary:hover { background: var(--primary-dark); }
 
-.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
-.row label { display: flex; gap: 6px; align-items: center; }
-.spacer { flex: 1; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.row label { display: grid; gap: 6px; }
+.row > .small, .row > button { grid-column: 1 / -1; }
+.spacer { display: none; }
+#quiz-form button.primary { width: 100%; }
 
 .error { background: var(--bad-bg); color: var(--bad); padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
 .hidden { display: none !important; }
 
-.quiz-list a { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.quiz-list a { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; }
 .quiz-list a:first-child { border-top: none; }
 .quiz-list a:hover { color: var(--primary); }
 
 .question h3 { margin: 0 0 12px; font-size: 17px; }
 .option { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
 .option:hover { border-color: var(--primary); }
-.option input { margin-top: 3px; }
+.option input { margin-top: 3px; min-height: 0; flex-shrink: 0; }
+.option span { min-width: 0; }
 .option.correct { border-color: var(--good); background: var(--good-bg); }
 .option.wrong { border-color: var(--bad); background: var(--bad-bg); }
 .topic { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
@@ -62,15 +69,59 @@ button.primary:hover { background: var(--primary-dark); }
 .score { font-size: 28px; font-weight: 700; }
 
 .chat { display: flex; flex-direction: column; gap: 10px; min-height: 200px; }
-.msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; line-height: 1.45; }
+.msg { max-width: 92%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; line-height: 1.45; }
 .msg.user { align-self: flex-end; background: var(--primary); color: #fff; }
 .msg.assistant { align-self: flex-start; background: #eef2f1; }
 .chat-form { display: flex; gap: 10px; margin-top: 12px; }
-.chat-form input { flex: 1; }
+.chat-form input { flex: 1; min-width: 0; }
 
+/* Phone: five columns do not fit, so each table row becomes a small block with labelled values. */
 table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-th { font-size: 13px; color: var(--muted); font-weight: 600; }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+thead { display: none; }
+tbody tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+td { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; text-align: left; }
+td:first-child { font-weight: 600; }
+td.muted { font-weight: 400; }
+td.num::before { color: var(--muted); }
+td:nth-child(2)::before { content: 'Calls'; }
+td:nth-child(3)::before { content: 'Input tokens'; }
+td:nth-child(4)::before { content: 'Output tokens'; }
+td:nth-child(5)::before { content: 'Cost (USD)'; }
+th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; }
+td.num, th.num { font-variant-numeric: tabular-nums; }
 .bar { height: 10px; background: #e7e5df; border-radius: 999px; overflow: hidden; margin-top: 8px; }
 .bar > div { height: 100%; background: var(--primary); }
+
+/* Tablet: 600px and up */
+@media (min-width: 600px) {
+  nav .inner { flex-wrap: nowrap; padding: 8px 24px; }
+  nav .brand { flex-basis: auto; margin-right: auto; }
+  main { padding: 28px 24px 64px; }
+  .card { padding: 18px; }
+
+  .row { display: flex; flex-wrap: wrap; align-items: center; }
+  .row label { display: flex; align-items: center; }
+  .spacer { display: block; flex: 1; }
+  #quiz-form button.primary { width: auto; }
+
+  .quiz-list a { flex-direction: row; justify-content: space-between; gap: 16px; }
+  .quiz-list a .small { flex-shrink: 0; }
+  .msg { max-width: 85%; }
+
+  /* There is room for the real table again. */
+  thead { display: table-header-group; }
+  tbody tr { display: table-row; }
+  th, td { display: table-cell; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  td:first-child { font-weight: 400; }
+  td.num, th.num { text-align: right; }
+  td.num::before { content: none; }
+}
+
+/* Desktop: 960px and up. The home page puts the form and the saved quizzes side by side. */
+@media (min-width: 960px) {
+  .home main, .home nav .inner { max-width: 1120px; }
+  .home main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+  .home main > h1, .home main > p { grid-column: 1 / -1; }
+  .home .quiz-list a { flex-direction: column; gap: 4px; }
+}
