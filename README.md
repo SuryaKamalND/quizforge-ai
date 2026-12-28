@@ -69,3 +69,4 @@ Each file below has a `// CONCEPT:` comment at the top.
 | Token & cost monitoring | `src/services/usageService.js`, `src/middleware/budgetGuard.js`, `public/usage.html` |
 | Request body validation | `src/schemas/requestSchemas.js`, `src/middleware/validateBody.js` |
 | Rate limiting | `src/middleware/rateLimiter.js` |
+| Responsive layout & styling | `public/style.css` |

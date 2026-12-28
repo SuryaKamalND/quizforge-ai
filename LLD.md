@@ -21,7 +21,7 @@ quizforge/
 │   ├── quiz.html   quiz.js     # take quiz, score, EventSource explain
 │   ├── coach.html  coach.js    # chat with Study Coach
 │   ├── usage.html  usage.js    # tokens + cost table
-│   └── style.css
+│   └── style.css           # CONCEPT: responsive layout (mobile-first, 600px + 960px)
 └── src/
     ├── server.js
     ├── app.js
@@ -659,6 +659,7 @@ Request `{ "message": "What should I revise?", "history": [] }` → `200 { "repl
 | 14 | Remove `GROQ_API_KEY` | Server refuses to start with a clear message |
 | 16 | `LLM_PROVIDER=openrouter` with `OPENROUTER_API_KEY` set | Same features work through OpenRouter |
 | 15 | 11 generate requests in 1 minute | 11th → 429 (rate limiter) |
+| 17 | Open all four pages at 320, 375, 600, 768, 960 and 1280 px wide | No sideways scrolling; links row under the brand below 600 px; form and quiz list side by side from 960 px |
 
 ## 12. Viva Cheat Sheet: Concept → Exact File
 
@@ -673,3 +674,4 @@ Request `{ "message": "What should I revise?", "history": [] }` → `200 { "repl
 | Token & cost monitoring | `usageService.js`, `budgetGuard.js`, `usage.html` | `usage.prompt_tokens/completion_tokens`, cost formula, summing across tool rounds, usage from the last stream chunk, budget guard → 429 |
 | Request body validation | `requestSchemas.js`, `validateBody.js` | Zod `safeParse`, 400 with field errors, limits as cost control |
 | Rate limiting | `rateLimiter.js` | Window + max, 429, why AI routes especially need it |
+| Responsive layout & styling | `public/style.css` | Viewport meta tag, mobile-first base styles, `min-width` media queries at 600px and 960px, Flexbox vs Grid, `minmax(0, 2fr)`, `clamp()` font size, why the usage table becomes labelled blocks on phones, 44px touch targets |
